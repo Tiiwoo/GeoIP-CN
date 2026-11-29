@@ -120,7 +120,9 @@ jobs:
             echo "CLOUDFLARE_API_TOKEN is not set; skipping the R2 publish."
             exit 0
           fi
-          npx --yes cf@1 r2 objects put Country.mmdb \
+          # Pinned: `cf@1` does not resolve because the only published version is
+          # a prerelease, and npm ranges exclude prereleases.
+          npx --yes cf@1.0.0-rc.6 r2 objects put Country.mmdb \
             --bucket-name="$R2_BUCKET" \
             --file=./output/Country.mmdb \
             --content-type=application/octet-stream
