@@ -122,8 +122,8 @@ jobs:
           fi
           # Pinned: `cf@1` does not resolve because the only published version is
           # a prerelease, and npm ranges exclude prereleases.
-          npx --yes cf@1.0.0-rc.6 r2 objects put Country.mmdb \
+          npx --yes cf@1.0.0-rc.6 r2 objects put geoip/Country.mmdb \
             --bucket-name="$R2_BUCKET" \
             --file=./output/Country.mmdb \
             --content-type=application/octet-stream
-          echo "Published to R2 bucket $R2_BUCKET as Country.mmdb"
+          echo "Published to R2 bucket $R2_BUCKET as geoip/Country.mmdb"
