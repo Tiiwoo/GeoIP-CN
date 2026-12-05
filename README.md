@@ -64,10 +64,10 @@ go install github.com/maxmind/mmdbverify@v1.2.0
 GEOIP_MMDB_FILE=./output/Country.mmdb go test -v -count=1 -run '^TestReleaseDatabase$' .
 ```
 
-The release check requires both IPv4 and IPv6 coverage for `CN` and `PRIVATE`, rejects unexpected classifications, and checks representative Chinese, private, and non-Chinese IPs. Set `GEOIP_BASELINE_MMDB` to the previous release database to compare address-space coverage: a drop over 2% in either classification/family, or CN growth over 20%, fails the check. PRIVATE growth is allowed because that list is maintained in this repository. It is intended for the default database; custom configurations can have different coverage. These checks catch missing data and obvious classification errors, but do not prove every upstream range is geographically correct.
+The release check requires both IPv4 and IPv6 coverage for `CN` and `PRIVATE`, rejects unexpected classifications, and checks representative Chinese, private, and non-Chinese IPs. It does not compare against the previous release: coverage follows upstream as published, so a deliberate upstream change (such as china-operator-ip returning to BGP-announced prefixes only) is released as is. It is intended for the default database; custom configurations can have different coverage. These checks catch missing data and obvious classification errors, but do not prove every upstream range is geographically correct.
 
 ## Automation
 
-Pull requests run formatting, build, vet, and race-enabled tests without publishing. Pushes to `main`, the Thursday schedule, and manual runs on `main` also generate and publish the database after validation. The workflow downloads the previous release database and uses it as the `GEOIP_BASELINE_MMDB` baseline. Publishing uses the automatically provided `GITHUB_TOKEN` with `contents: write` permission scoped to the build job.
+Pull requests run formatting, build, vet, and race-enabled tests without publishing. Pushes to `main`, the Thursday schedule, and manual runs on `main` also generate and publish the database after validation. Publishing uses the automatically provided `GITHUB_TOKEN` with `contents: write` permission scoped to the build job.
 
 Publishing jobs are serialized so they cannot concurrently overwrite the `release` branch. The workflow pins its Actions and `mmdbverify` versions.
