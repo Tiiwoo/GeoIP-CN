@@ -44,4 +44,6 @@ Single-purpose CLI tool that merges Chinese IP ranges from multiple sources into
 
 ## CI
 
-GitHub Actions (`.github/workflows/build.yml`) checks pull requests without secrets or publishing. Thursday schedules, manual runs on main, and pushes to main also generate and validate data before publishing to the `release` branch and GitHub Releases. GitHub supplies `GITHUB_TOKEN`. Publishing jobs are serialized and alone receive `contents: write` permission. Actions are pinned by commit and `mmdbverify` by version; update pins deliberately.
+GitHub Actions (`.github/workflows/build.yml`) checks pull requests without secrets or publishing. Scheduled runs and manual runs on `main` generate and validate data before publishing to the `release` branch and GitHub Releases. Pushes to `main` do the same unless every changed file matches one of these root-level patterns: `.gitignore`, `LICENSE*`, or `*.md`.
+
+GitHub supplies `GITHUB_TOKEN`. Publishing jobs are serialized and alone receive `contents: write` permission. Actions are pinned by commit and both `mmdbverify` and `cf` by version; update pins deliberately.

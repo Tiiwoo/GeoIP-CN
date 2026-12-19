@@ -68,6 +68,8 @@ The release check requires both IPv4 and IPv6 coverage for `CN` and `PRIVATE`, r
 
 ## Automation
 
-Pull requests run formatting, build, vet, and race-enabled tests without publishing. Pushes to `main`, the Thursday schedule, and manual runs on `main` also generate and publish the database after validation. Publishing uses the automatically provided `GITHUB_TOKEN` with `contents: write` permission scoped to the build job.
+Pull requests run formatting, build, vet, and race-enabled tests without publishing. GitHub Actions schedules the weekly build for Thursday at 04:37 Beijing time (Wednesday 20:37 UTC).
 
-Publishing jobs are serialized so they cannot concurrently overwrite the `release` branch. The workflow pins its Actions and `mmdbverify` versions.
+Scheduled runs and manual runs on `main` generate, validate, and publish the database. Pushes to `main` do the same unless every changed file matches one of these root-level patterns: `.gitignore`, `LICENSE*`, or `*.md`.
+
+Only the build job has `contents: write` permission on `GITHUB_TOKEN`. Publishing jobs are serialized so they cannot concurrently overwrite the `release` branch. The workflow pins Actions to commit SHAs and both `mmdbverify` and the Cloudflare CLI (`cf`) to exact versions.
